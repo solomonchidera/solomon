@@ -5,20 +5,26 @@
     import { page } from "$app/stores";
     import { useLanyard } from "sk-lanyard";
     import { config } from "$lib";
+    import ChristmasOverlay from "$lib/ChristmasOverlay.svelte";
+    import { isChristmasSeason } from "$lib/seasonal";
 
     let ready = false;
+    let christmas = false;
     const lanyard = useLanyard({ method: "ws", id: config.discordUid });
 
     $: currentPath = $page.url.pathname;
 
     onMount(() => {
+        christmas = isChristmasSeason();
         ready = true;
     });
 </script>
 
 {#if ready}
-    <div transition:blur>
-        <div class="max-w-screen-md mx-auto px-6 py-6 space-y-12 md:py-20">
+    <div transition:blur class="min-h-screen flex flex-col">
+        <ChristmasOverlay />
+
+        <div class="relative z-10 w-full max-w-screen-md mx-auto px-6 pt-6 space-y-12 md:pt-20 {christmas ? 'pb-8 md:pb-10' : 'pb-6 md:pb-20'}">
             <header class="flex items-center justify-between">
                 <a
                     href="/"
@@ -82,5 +88,23 @@
                 </ul>
             </footer>
         </div>
+
+        {#if christmas}
+            <div class="relative z-10 flex-1 w-full flex items-center justify-center px-4 py-6 md:px-8 md:py-8 overflow-hidden select-none">
+                <p class="season-greeting">compliment of the season</p>
+            </div>
+        {/if}
     </div>
 {/if}
+
+<style>
+    .season-greeting {
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: clamp(1rem, 4.1vw, 4rem);
+        line-height: 1;
+        letter-spacing: -0.03em;
+        white-space: nowrap;
+        text-align: center;
+    }
+</style>

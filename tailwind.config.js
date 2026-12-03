@@ -8,7 +8,8 @@ export default {
       },
       fontFamily: {
         "bricolage.grotesque": ["Bricolage Grotesque"],
-        "work.sans": ["Work Sans"]
+        "work.sans": ["Work Sans"],
+        "syne": ["Syne", "sans-serif"]
       }
     },
     colors: {
