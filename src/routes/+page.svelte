@@ -1,14 +1,11 @@
 <script lang="ts">
-    import { slide, blur } from "svelte/transition";
-    import { useLanyard } from "sk-lanyard";
+    import { slide } from "svelte/transition";
     import { Linked, Link, config } from "$lib";
 
     let seeMore = false;
-    const lanyard = useLanyard({ method: "ws", id: config.discordUid });
 </script>
 
-<div class="max-w-screen-md mx-auto bg-blue.gray px-6 py-6 space-y-12 md:py-20">
-
+<div class="space-y-12">
     <div class="flex flex-col-reverse gap-6 md:flex-row">
         <div class="flex flex-col gap-2">
             <h1 class="font-bricolage.grotesque">hi, i'm solomon..</h1>
@@ -29,7 +26,7 @@
         </div>
         
         <div class="p-1 rounded-full ring-1 ring-white ring-opacity-25 max-w-32 max-h-32">
-            <img class="w-full h-full rounded-full" src="<<3.png" alt="Solomon pics" width="400" height="400">
+            <img class="w-full h-full rounded-full" src="/<<3.png" alt="Solomon pics" width="400" height="400">
         </div>
     </div>
 
@@ -54,39 +51,4 @@
         {/each}
 
     </ul>
-
-    <div class="flex flex-col gap-6 md:flex-row md:justify-between md:items-center md:gap-0">
-        <div>
-            {#if $lanyard}
-                <div transition:slide={{ duration: 250 }}>
-                    <h2 class="text-opacity-25" transition:blur={{ duration: 500 }}>
-                        Currently
-    
-                        <a href="https://github.com/Phineas/lanyard">
-                            <span class="px-1.5 py-0.5 opacity-75 bg-white rounded-md bg-opacity-7 font-mono relative hover:opacity-100">
-                                <img class="inline-block animate-pulse" src="{$lanyard.discord_status}.svg" alt="">
-                                {$lanyard.discord_status}
-                            </span>
-                        </a>
-    
-                        on Discord.
-                    </h2>
-                </div>
-            {/if}
-    
-            <h2 class="text-opacity-25">© 2026 — All rights reserved</h2>
-        </div>
-
-        <ul class="flex flex-wrap gap-3">
-            {#each config.socials as item}
-                <li>
-                    <a href="{item.url}" target="_blank" aria-label="{item.name}">
-                        <span class="opacity-25 hover:opacity-75">
-                            {@html item.icon}
-                        </span>
-                    </a>
-                </li>
-            {/each}
-        </ul>
-    </div>
 </div>
